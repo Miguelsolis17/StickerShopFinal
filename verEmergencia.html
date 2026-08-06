@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ficha de Emergencia</title>
+
+    <link rel="stylesheet" href="css/perfil.css">
+
+    <style>
+        body {
+            background: #f4f4f9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .emergencia-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .emergencia-header {
+            background: #e74c3c;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .emergencia-header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .emergencia-header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .emergencia-body {
+            padding: 25px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-row .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .data-row .value {
+            color: #333;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .alert-banner {
+            background: #fef9e7;
+            border: 1px solid #f9e79f;
+            color: #7d6608;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="emergencia-container">
+
+        <div class="emergencia-header">
+
+            <h1>🚨 Ficha de Emergencia</h1>
+
+            <p>Información médica importante</p>
+
+        </div>
+
+
+        <div class="emergencia-body" id="ficha">
+
+            <div class="loading" id="cargando">
+                Cargando información...
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Firebase SDK (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <!-- Configuración de Firebase -->
+    <script src="firebase/firebase-config.js"></script>
+
+    <!-- Script de ver emergencia -->
+    <script src="scrip/verEmergencia.js"></script>
+
+</body>
+
+</html>

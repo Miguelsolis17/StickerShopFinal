@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - StickerShop</title>
+
+    <link rel="stylesheet" href="css/carrito.css">
+
+</head>
+
+
+<body>
+
+
+    <div class="cart-container">
+
+
+        <h1 class="cart-title">
+            💳 Checkout
+        </h1>
+
+
+        <p>
+            Confirma tu pedido antes de continuar con tu ficha médica.
+        </p>
+
+
+        <table class="cart-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Sticker</th>
+
+                    <th>Precio</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="checkout-items">
+
+                <!-- Aquí JavaScript agregará los productos -->
+
+            </tbody>
+
+        </table>
+
+
+        <div class="cart-total">
+
+            TOTAL:
+
+            <span id="checkout-total">
+                $0.00
+            </span>
+
+        </div>
+
+
+        <div class="cart-buttons">
+
+            <button class="btn-clear" id="volver-carrito">
+
+                Volver al carrito
+
+            </button>
+
+            <button class="btn-finish" id="continuar-ficha">
+
+                Continuar a ficha médica
+
+            </button>
+
+</div>
+
+
+    <script src="scrip/checkout.js"></script>
+
+    <!-- Firebase SDK (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <!-- Configuración de Firebase -->
+    <script src="firebase/firebase-config.js"></script>
+
+    <!-- Funciones de autenticación Firebase -->
+    <script src="firebase/firebase-auth.js"></script>
+
+    <!-- Protección: redirigir al login si no hay sesión -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof initializeFirebase === 'function') {
+                initializeFirebase();
+            }
+            if (typeof onAuthStateChanged === 'function') {
+                onAuthStateChanged(function (user) {
+                    if (!user) {
+                        if (typeof showNotification === 'function') {
+                            showNotification('🔒 Debes iniciar sesión para continuar.', true);
+                        }
+                        setTimeout(function () {
+                            window.location.href = 'login.html';
+                        }, 1500);
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

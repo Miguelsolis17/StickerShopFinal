@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión - StickerShop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">
+    <img src="index.png" alt="Logo" class="logo-img">
+    Sticker<span>Shop</span>
+</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="index.html#inicio">Inicio</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="index.html#comprar">Comprar sticker</a></li>
+          <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a href="registro.html">Registrarse</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== LOGIN ========== -->
+  <section class="auth-section">
+    <div class="auth-card">
+      <h2>Iniciar sesión</h2>
+      <p>Accede a tu cuenta</p>
+
+      <!-- Mensaje de carga / estado -->
+      <div id="loginMessage" style="display:none;"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginCorreo">Correo electrónico</label>
+          <input type="email" id="loginCorreo" placeholder="correo@ejemplo.com" required>
+          <div class="error-msg" id="loginCorreoError"></div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+          <div class="error-msg" id="loginPasswordError"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn">Iniciar sesión</button>
+      </form>
+      <p class="auth-link">
+        ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Notification -->
+  <div id="notification" class="notification"></div>
+
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <!-- Configuración de Firebase -->
+  <script src="firebase/firebase-config.js"></script>
+
+  <!-- Funciones de autenticación Firebase -->
+  <script src="firebase/firebase-auth.js"></script>
+
+  <!-- Script principal -->
+  <script src="scrip/script.js"></script>
+</body>
+</html>
+

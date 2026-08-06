@@ -1,0 +1,304 @@
+/* ======= NOTIFICATION ======= */
+function showNotification(message, isError = false) {
+  const notif = document.getElementById('notification');
+  if (!notif) return;
+  notif.textContent = message;
+  notif.style.background = isError ? '#e74c3c' : '#6c5ce7';
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 3000);
+}
+
+/* ======= MOBILE MENU ======= */
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navMenu');
+
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener('click', function () {
+    navMenu.classList.toggle('open');
+  });
+
+  // Close menu when a link is clicked
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+    });
+  });
+}
+
+/* ======= FAQ ACCORDION ======= */
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', function () {
+    const item = this.parentElement;
+    item.classList.toggle('active');
+  });
+});
+
+/* ======= CONTACT FORM ======= */
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', function (e) {
+    const nombre = this.querySelector('input[name="nombre"]').value.trim();
+    const email = this.querySelector('input[name="email"]').value.trim();
+    if (!nombre || !email) {
+      e.preventDefault();
+      showNotification('Por favor completa todos los campos.', true);
+    }
+  });
+}
+
+
+
+// ==========================================
+// INICIALIZAR FIREBASE AL CARGAR
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof initializeFirebase === 'function') {
+    initializeFirebase();
+  }
+});
+
+/* ======= REGISTRATION FORM (FIREBASE) ======= */
+const registerForm = document.getElementById('registerForm');
+if (registerForm) {
+  const nombre = document.getElementById('nombre');
+  const apellidos = document.getElementById('apellidos');
+  const correo = document.getElementById('correo');
+  const password = document.getElementById('password');
+  const registerBtn = document.getElementById('registerBtn');
+  const registerMessage = document.getElementById('registerMessage');
+
+  const nombreError = document.getElementById('nombreError');
+  const apellidosError = document.getElementById('apellidosError');
+  const correoError = document.getElementById('correoError');
+  const passwordError = document.getElementById('passwordError');
+
+  function setError(input, errorEl, message) {
+    errorEl.textContent = message;
+    errorEl.classList.add('visible');
+    input.style.borderColor = '#e74c3c';
+  }
+
+  function clearError(input, errorEl) {
+    errorEl.textContent = '';
+    errorEl.classList.remove('visible');
+    input.style.borderColor = '#ddd';
+  }
+
+  function showMessage(el, msg, isError = false) {
+    el.textContent = msg;
+    el.style.display = 'block';
+    el.style.background = isError ? '#fef2f2' : '#f0fdf4';
+    el.style.color = isError ? '#dc2626' : '#16a34a';
+    el.style.padding = '12px 16px';
+    el.style.borderRadius = '10px';
+    el.style.marginBottom = '20px';
+    el.style.border = isError ? '1px solid #fecaca' : '1px solid #bbf7d0';
+    el.style.fontSize = '14px';
+  }
+
+  // Real-time validation clearing
+  [nombre, apellidos, correo, password].forEach((input, i) => {
+    const errors = [nombreError, apellidosError, correoError, passwordError];
+    input.addEventListener('input', () => clearError(input, errors[i]));
+  });
+
+  registerForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    // Validate nombre
+    if (nombre.value.trim().length < 2) {
+      setError(nombre, nombreError, 'El nombre debe tener al menos 2 caracteres.');
+      valid = false;
+    } else {
+      clearError(nombre, nombreError);
+    }
+
+    // Validate apellidos
+    if (apellidos.value.trim().length < 2) {
+      setError(apellidos, apellidosError, 'Los apellidos deben tener al menos 2 caracteres.');
+      valid = false;
+    } else {
+      clearError(apellidos, apellidosError);
+    }
+
+    // Validate correo
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(correo.value.trim())) {
+      setError(correo, correoError, 'Ingresa un correo electrónico válido.');
+      valid = false;
+    } else {
+      clearError(correo, correoError);
+    }
+
+    // Validate password
+    if (password.value.length < 6) {
+      setError(password, passwordError, 'La contraseña debe tener al menos 6 caracteres.');
+      valid = false;
+    } else {
+      clearError(password, passwordError);
+    }
+
+    if (!valid) return;
+
+    // Deshabilitar botón mientras se procesa
+    registerBtn.disabled = true;
+    registerBtn.textContent = 'Registrando...';
+
+    // Construir nombre completo
+    const nombreCompleto = `${nombre.value.trim()} ${apellidos.value.trim()}`;
+
+    // Registrar con Firebase
+    const result = await registerWithFirebase(correo.value.trim(), password.value, nombreCompleto);
+
+   if (result.success) {
+
+    showMessage(
+        registerMessage,
+        '✅ Cuenta creada con éxito. Ya puedes comprar en la tienda.'
+    );
+
+
+    const userData = {
+
+        nombre: nombre.value.trim(),
+
+        apellidos: apellidos.value.trim(),
+
+        correo: correo.value.trim()
+
+    };
+
+
+    localStorage.setItem(
+        'stickerUser_' + userData.correo,
+        JSON.stringify(userData)
+    );
+
+
+
+setTimeout(() => {
+
+        window.location.href = "index.html";
+
+    }, 2000);
+
+
+
+} else {
+
+
+    showMessage(
+        registerMessage,
+        '❌ ' + result.error,
+        true
+    );
+
+
+    registerBtn.disabled = false;
+
+    registerBtn.textContent = 'Crear cuenta';
+
+
+}
+  });
+}
+
+/* ======= LOGIN FORM (FIREBASE) ======= */
+const loginForm = document.getElementById('loginForm');
+if (loginForm) {
+  const loginCorreo = document.getElementById('loginCorreo');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginCorreoError = document.getElementById('loginCorreoError');
+  const loginPasswordError = document.getElementById('loginPasswordError');
+  const loginBtn = document.getElementById('loginBtn');
+  const loginMessage = document.getElementById('loginMessage');
+
+  function setLoginError(input, errorEl, message) {
+    errorEl.textContent = message;
+    errorEl.classList.add('visible');
+    input.style.borderColor = '#e74c3c';
+  }
+
+  function clearLoginError(input, errorEl) {
+    errorEl.textContent = '';
+    errorEl.classList.remove('visible');
+    input.style.borderColor = '#ddd';
+  }
+
+  function showMessage(el, msg, isError = false) {
+    el.textContent = msg;
+    el.style.display = 'block';
+    el.style.background = isError ? '#fef2f2' : '#f0fdf4';
+    el.style.color = isError ? '#dc2626' : '#16a34a';
+    el.style.padding = '12px 16px';
+    el.style.borderRadius = '10px';
+    el.style.marginBottom = '20px';
+    el.style.border = isError ? '1px solid #fecaca' : '1px solid #bbf7d0';
+    el.style.fontSize = '14px';
+  }
+
+  [loginCorreo, loginPassword].forEach((input, i) => {
+    const errors = [loginCorreoError, loginPasswordError];
+    input.addEventListener('input', () => clearLoginError(input, errors[i]));
+  });
+
+  loginForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    if (!loginCorreo.value.trim()) {
+      setLoginError(loginCorreo, loginCorreoError, 'Ingresa tu correo electrónico.');
+      valid = false;
+    } else {
+      clearLoginError(loginCorreo, loginCorreoError);
+    }
+
+    if (!loginPassword.value) {
+      setLoginError(loginPassword, loginPasswordError, 'Ingresa tu contraseña.');
+      valid = false;
+    } else {
+      clearLoginError(loginPassword, loginPasswordError);
+    }
+
+    if (!valid) return;
+
+    // Deshabilitar botón mientras se procesa
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Iniciando sesión...';
+
+    // Iniciar sesión con Firebase
+    const result = await loginWithFirebase(loginCorreo.value.trim(), loginPassword.value);
+
+    if (result.success) {
+      showMessage(loginMessage, '✅ Inicio de sesión exitoso. Redirigiendo...');
+      // Redirigir al inicio después de 1 segundo
+      setTimeout(() => {
+        window.location.href = 'index.html?login=exitoso';
+      }, 1000);
+    } else {
+      showMessage(loginMessage, '❌ ' + result.error, true);
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Iniciar sesión';
+    }
+  });
+}
+
+// Mostrar mensaje de éxito de registro en login.html si viene desde registro
+document.addEventListener('DOMContentLoaded', function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('registro') === 'exitoso') {
+    const loginMessage = document.getElementById('loginMessage');
+    if (loginMessage) {
+      showMessage(loginMessage, '✅ Cuenta creada con éxito. Ahora puedes iniciar sesión.');
+    }
+  }
+});
+/* =====================================================
+   SISTEMA DE CARRITO
+   NOTA: Las funciones del carrito (obtenerCarrito,
+   guardarCarrito, actualizarContadorCarrito y el manejador
+   de .buy-btn) viven en scrip/carrito.js.
+   Este bloque se eliminó para evitar que el producto se
+   agregue 2 veces al carrito (doble listener .buy-btn).
+===================================================== */

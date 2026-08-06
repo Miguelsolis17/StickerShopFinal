@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de pedido - StickerShop</title>
+    <link rel="stylesheet" href="css/carrito.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+            padding: 0;
+        }
+        .confirmation-container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .confirmation-container h1 {
+            color: #6c5ce7;
+            margin-bottom: 10px;
+        }
+        .confirmation-box {
+            background: #f8f8ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .confirmation-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .confirmation-actions a, .confirmation-actions button {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            background: #6c5ce7;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <h1>✅ Pedido confirmado</h1>
+        <p>Tu compra ha sido registrada correctamente. Te enviaremos una confirmación a tu correo.</p>
+        <div class="confirmation-box" id="confirmacion-detalle">
+            Cargando información del pedido...
+        </div>
+        <div class="confirmation-actions">
+            <a href="index.html">Volver al inicio</a>
+            <a href="carrito.html">Ver carrito</a>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="firebase/firebase-config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            if (typeof initializeFirebase === 'function') {
+                initializeFirebase();
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const contenedor = document.getElementById('confirmacion-detalle');
+
+            if (!id) {
+                contenedor.innerHTML = '<p>No se encontró el pedido.</p>';
+                return;
+            }
+
+            try {
+                const db = firebase.firestore();
+                const doc = await db.collection('pedidos').doc(id).get();
+
+                if (!doc.exists) {
+                    contenedor.innerHTML = '<p>No se pudo cargar el pedido.</p>';
+                    return;
+                }
+
+                const data = doc.data();
+                const productosTexto = (data.productos || []).map(p => `${p.nombre} ($${Number(p.precio || 0).toFixed(2)})`).join('<br>');
+
+                contenedor.innerHTML = `
+                    <p><strong>ID del pedido:</strong> ${doc.id}</p>
+                    <p><strong>Estado:</strong> ${data.estado || 'pendiente'}</p>
+                    <p><strong>Total:</strong> $${Number(data.total || 0).toFixed(2)}</p>
+                    <p><strong>Productos:</strong><br>${productosTexto}</p>
+                `;
+            } catch (error) {
+                console.error('❌ Error al cargar confirmación:', error);
+                contenedor.innerHTML = '<p>Error al cargar la confirmación del pedido.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

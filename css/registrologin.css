@@ -1,0 +1,75 @@
+/* ==========================================
+   REGISTRO / LOGIN
+========================================== */
+
+.auth-section{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 140px 20px 80px;
+
+    /* Fondo tecnológico */
+    background:
+        radial-gradient(circle at top left, rgba(0,180,255,.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(34,197,94,.18), transparent 35%),
+        linear-gradient(135deg,#020617,#0F172A,#1E3A8A);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Luces decorativas */
+
+.auth-section::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#00B4FF;
+    filter:blur(150px);
+    opacity:.20;
+    top:-120px;
+    left:-120px;
+}
+
+.auth-section::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#22C55E;
+    filter:blur(150px);
+    opacity:.18;
+    bottom:-120px;
+    right:-120px;
+}
+/* ==========================================
+   ENLACE LOGIN
+========================================== */
+
+.auth-link{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#64748B;
+
+}
+
+.auth-link a{
+
+    color:#2563EB;
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+}
+
+.auth-link a:hover{
+
+    text-decoration:underline;
+
+}

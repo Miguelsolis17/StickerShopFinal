@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perfil de emergencia - StickerShop</title>
+
+<link rel="stylesheet" href="css/perfil.css">
+
+</head>
+
+
+<body>
+
+
+<div class="perfil-container">
+
+
+<h1>
+    🩺 Perfil de Emergencia
+</h1>
+
+
+<p>
+Completa tus datos para que puedan ayudarte en caso de una emergencia.
+</p>
+
+<form id="perfilForm">
+
+<label>
+Nombre completo
+</label>
+
+<input 
+type="text"
+id="nombre"
+placeholder="Ej: Juan Pérez"
+required
+>
+
+
+
+<label>
+Edad
+</label>
+
+<input 
+type="number"
+id="edad"
+placeholder="Ej: 25"
+>
+
+
+
+<label>
+Tipo de sangre
+</label>
+
+<select id="sangre">
+
+<option value="">
+Selecciona
+</option>
+
+<option>
+A+
+</option>
+
+<option>
+A-
+</option>
+
+<option>
+B+
+</option>
+
+<option>
+B-
+</option>
+
+<option>
+O+
+</option>
+
+<option>
+O-
+</option>
+
+<option>
+AB+
+</option>
+
+<option>
+AB-
+</option>
+
+</select>
+
+
+
+<label>
+Enfermedades o condiciones médicas
+</label>
+
+<textarea 
+id="enfermedad"
+placeholder="Ej: Diabetes, asma, alergias..."
+></textarea>
+
+
+
+<label>
+Medicamentos importantes
+</label>
+
+<textarea 
+id="medicamentos"
+placeholder="Ej: Insulina, medicamentos diarios..."
+></textarea>
+
+
+
+<h3>
+Contacto de emergencia
+</h3>
+
+
+
+<label>
+Nombre del contacto
+</label>
+
+<input 
+type="text"
+id="contacto"
+placeholder="Ej: María Pérez"
+>
+
+
+
+<label>
+Número telefónico
+</label>
+
+<input 
+type="tel"
+id="telefono"
+placeholder="+505 8888-8888"
+>
+
+
+
+<button type="submit">
+
+Guardar información
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<!-- Configuración de Firebase -->
+<script src="firebase/firebase-config.js"></script>
+
+<!-- Script del perfil -->
+<script src="scrip/perfil.js"></script>
+
+<!-- Librería QRCode -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</body>
+
+</html>
