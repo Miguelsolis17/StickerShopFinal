@@ -38,6 +38,12 @@ body.dark-theme .form-group textarea{
     border-color: #334155;
 }
 
+body.dark-theme .step,
+body.dark-theme .sticker-card{
+    border: 1px solid #475569;
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.15), 0 10px 25px rgba(2, 6, 23, 0.35);
+}
+
 body.dark-theme .section-title,
 body.dark-theme .hero h1,
 body.dark-theme .auth-header h2,
@@ -81,6 +87,11 @@ body.dark-theme .faq-answer{
 
 body.dark-theme .hero{
     background: linear-gradient(135deg, #111827, #475569);
+}
+
+body.dark-theme .hero::before{
+    background-image: url('../img/fondo negro.png');
+    opacity: 0.2;
 }
 
 body.dark-theme .auth-section{
@@ -143,10 +154,14 @@ header .container{
 ========================================== */
 
 .logo{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
     color: #fff;
     font-size: 28px;
     font-weight: bold;
+    line-height: 1;
 }
 
 .logo span{
@@ -159,8 +174,16 @@ header .container{
 
 nav ul{
     display: flex;
+    align-items: center;
     list-style: none;
     gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li{
+    display: flex;
+    align-items: center;
 }
 
 nav ul li a{
@@ -168,6 +191,10 @@ nav ul li a{
     color: white;
     font-weight: 600;
     transition: .3s;
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+    padding: 8px 0;
 }
 
 nav ul li a:hover{
@@ -192,11 +219,30 @@ nav ul li a:hover{
 ========================================== */
 
 .hero{
+    position: relative;
+    overflow: hidden;
     padding-top: 160px;
     padding-bottom: 120px;
     background: linear-gradient(135deg,#0b1f3a,#1e3a5f);
     color: white;
     text-align: center;
+}
+
+.hero::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/fondo\ blanco.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero .container{
+    position: relative;
+    z-index: 1;
 }
 
 .hero h1{
@@ -744,43 +790,56 @@ footer{
 .logo-img {
     width: 45px;
     height: 45px;
-    margin-right: 10px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 /* ==========================
-   CARRITO NAVBAR
+   CARRITO FLOTANTE
 ========================== */
 
-.cart-link{
-
-    display:flex;
-    align-items:center;
-    gap:5px;
-
+.floating-cart{
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #00b4ff);
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.24);
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.floating-cart:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.floating-cart__icon{
+    font-size: 24px;
+    line-height: 1;
+}
 
 #cart-count{
-
-    background:#6c5ce7;
-
-    color:white;
-
-    font-size:12px;
-
-    font-weight:bold;
-
-    min-width:22px;
-
-    height:22px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:50%;
-
+    position: absolute;
+    top: -4px;
+    right: -2px;
+    background: #ef4444;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid white;
 }
 /* ==========================================
    REGISTRO / LOGIN
@@ -873,14 +932,14 @@ footer{
 .slider {
     position: absolute;
     inset: 0;
-    background: #ccc;
+    background: #64748b;
     border-radius: 50px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .slider::before {
-    content: "🌙";
+    content: "";
     position: absolute;
     width: 24px;
     height: 24px;
@@ -888,18 +947,13 @@ footer{
     top: 3px;
     background: white;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
     transition: 0.3s;
 }
 
 input:checked + .slider {
-    background: #4caf50;
+    background: #22c55e;
 }
 
 input:checked + .slider::before {
     transform: translateX(25px);
-    content: "☀️";
 }

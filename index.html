@@ -25,15 +25,8 @@
 <li><a href="#contacto">Contacto</a></li>
           <li><a href="login.html">Iniciar sesión</a></li>
           <li><a href="registro.html">Registrarse</a></li>
-           <!-- NUEVO CARRITO -->
-    <li>
-        <a href="carrito.html" class="cart-link">
-            🛒 Carrito 
-            <span id="cart-count">0</span>
-        </a>
-    </li>
-    <li>
-        <label class="theme-switch">
+          <li>
+            <label class="theme-switch">
     <input type="checkbox" id="themeToggle">
     <span class="slider"></span>
 </label></li>
@@ -240,7 +233,12 @@
     </div>
   </footer>
 
-<!-- Notification -->
+<a href="carrito.html" class="floating-cart" aria-label="Ir al carrito">
+    <span class="floating-cart__icon">🛒</span>
+    <span id="cart-count" class="floating-cart__count">0</span>
+  </a>
+
+  <!-- Notification -->
   <div id="notification" class="notification"></div>
 
   <!-- Firebase SDK (compat) -->

@@ -107,15 +107,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (savedTheme === 'dark') {
     document.body.classList.add('dark-theme');
-    if (themeToggle) themeToggle.textContent = '☀️';
+    if (themeToggle) themeToggle.checked = true;
+  } else {
+    if (themeToggle) themeToggle.checked = false;
   }
 
   if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      document.body.classList.toggle('dark-theme');
-      const isDark = document.body.classList.contains('dark-theme');
+    themeToggle.addEventListener('change', function () {
+      const isDark = themeToggle.checked;
+      document.body.classList.toggle('dark-theme', isDark);
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      themeToggle.textContent = isDark ? '☀️' : '🌙';
     });
   }
 });
