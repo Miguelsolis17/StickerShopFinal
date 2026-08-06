@@ -32,6 +32,9 @@
             <span id="cart-count">0</span>
         </a>
     </li>
+    <li>
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    </li>
         </ul>
       </nav>
     </div>
@@ -228,33 +231,10 @@
     </div>
   </section>
 
-  <!-- ========== CONTACTO ========== -->
-  <section id="contacto" class="bg-gray">
-    <div class="container">
-      <h2 class="section-title">Contacto</h2>
-      <div class="contact-content">
-        <div class="contact-info">
-          <h3>¡Hablemos!</h3>
-          <p>¿Tienes dudas, sugerencias o quieres colaborar con nosotros? Estamos aquí para ayudarte.</p>
-          <p>📧 jmiguelsolis17@gmail.com</p>
-          <p>📞 +505 8449-3100</p>
-          <p>📍 Corinto, Chinandega.</p>
-          <p style="margin-top: 15px;"><strong>Horario:</strong><br>Lun–Vie: 9:00 AM – 6:00 PM</p>
-        </div>
-        <form class="contact-form" id="contactForm" action="contacto.php" method="POST">
-          <input type="text" name="nombre" placeholder="Tu nombre" required>
-          <input type="email" name="email" placeholder="Tu correo electrónico" required>
-          <textarea name="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
-          <button type="submit" class="btn">Enviar mensaje</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
   <!-- ========== FOOTER ========== -->
   <footer>
     <div class="container">
-      <p>&copy; 2025 StickerShop. Todos los derechos reservados.</p>
+      <p> 2026 ickerShop. Todos los derechos reservados.</p>
     </div>
   </footer>
 
@@ -272,6 +252,9 @@
   <script src="firebase/firebase-auth.js"></script>
 
   <!-- Scripts principales -->
+  <script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js">
+  </script>
   <script src="scrip/script.js"></script>
   <script src="scrip/carrito.js"></script>
 </body>

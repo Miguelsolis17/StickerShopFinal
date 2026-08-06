@@ -36,12 +36,58 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 /* ======= CONTACT FORM ======= */
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
-  contactForm.addEventListener('submit', function (e) {
+  contactForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
     const nombre = this.querySelector('input[name="nombre"]').value.trim();
     const email = this.querySelector('input[name="email"]').value.trim();
-    if (!nombre || !email) {
-      e.preventDefault();
+    const mensaje = this.querySelector('textarea[name="mensaje"]').value.trim();
+
+    if (!nombre || !email || !mensaje) {
       showNotification('Por favor completa todos los campos.', true);
+      return;
+    }
+
+    const submitButton = this.querySelector('button[type="submit"]');
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Enviando...';
+    }
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/jmiguelsolis17@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams({
+          name: nombre,
+          email: email,
+          message: mensaje,
+          _subject: 'Mensaje desde StickerShop',
+          _captcha: 'false'
+        }).toString()
+      });
+
+      if (!response.ok) {
+        throw new Error('No se pudo enviar el mensaje');
+      }
+
+      showNotification('✅ Mensaje enviado correctamente.');
+      contactForm.reset();
+    } catch (error) {
+      console.error('Error al enviar el mensaje:', error);
+      const asunto = encodeURIComponent('Mensaje desde StickerShop');
+      const cuerpo = encodeURIComponent(`Nombre: ${nombre}\nCorreo: ${email}\n\nMensaje:\n${mensaje}`);
+      const mailtoLink = `mailto:jmiguelsolis17@gmail.com?subject=${asunto}&body=${cuerpo}`;
+      window.location.href = mailtoLink;
+      showNotification('📧 Se abrió tu cliente de correo para terminar de enviar el mensaje.');
+      contactForm.reset();
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Enviar mensaje';
+      }
     }
   });
 }
@@ -54,6 +100,23 @@ if (contactForm) {
 document.addEventListener('DOMContentLoaded', function() {
   if (typeof initializeFirebase === 'function') {
     initializeFirebase();
+  }
+
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('theme');
+
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-theme');
+    if (themeToggle) themeToggle.textContent = '☀️';
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      document.body.classList.toggle('dark-theme');
+      const isDark = document.body.classList.contains('dark-theme');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    });
   }
 });
 

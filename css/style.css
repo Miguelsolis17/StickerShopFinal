@@ -17,6 +17,74 @@ body{
     background: #f5f7fa;
     color: #333;
     line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme{
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-theme .step,
+body.dark-theme .sticker-card,
+body.dark-theme .faq-answer,
+body.dark-theme .auth-card,
+body.dark-theme .beneficios div,
+body.dark-theme .form-group input,
+body.dark-theme .form-group select,
+body.dark-theme .form-group textarea{
+    background: #111827;
+    color: #f8fafc;
+    border-color: #334155;
+}
+
+body.dark-theme .section-title,
+body.dark-theme .hero h1,
+body.dark-theme .auth-header h2,
+body.dark-theme .form-group label,
+body.dark-theme .faq-question,
+body.dark-theme .logo,
+body.dark-theme .auth-link,
+body.dark-theme .auth-link a,
+body.dark-theme .faq-answer,
+body.dark-theme .beneficios div,
+body.dark-theme .price,
+body.dark-theme .sticker-card h3,
+body.dark-theme .step h3{
+    color: #f8fafc;
+}
+
+body.dark-theme .faq-question,
+body.dark-theme .btn,
+body.dark-theme .btn-primary,
+body.dark-theme .auth-card .btn{
+    color: #fff;
+}
+
+body.dark-theme .bg-gray{
+    background: #1e293b;
+}
+
+body.dark-theme .faq-question{
+    background: #000000;
+    color: #ffffff;
+}
+
+body.dark-theme .faq-question:hover{
+    background: #111111;
+}
+
+body.dark-theme .faq-answer{
+    background: #000000;
+    color: #ffffff;
+}
+
+body.dark-theme .hero{
+    background: linear-gradient(135deg, #111827, #475569);
+}
+
+body.dark-theme .auth-section{
+    background: linear-gradient(135deg, #020617, #111827, #1e3a8a);
 }
 
 /* ==========================================
@@ -38,9 +106,13 @@ header{
     top: 0;
     left: 0;
     width: 100%;
-    background: #111827;
+    background: #6f4e37;
     box-shadow: 0 5px 15px rgba(0,0,0,.2);
     z-index: 999;
+}
+
+body.dark-theme header{
+    background: #000000;
 }
 
 header .container{
@@ -48,6 +120,22 @@ header .container{
     justify-content: space-between;
     align-items: center;
     height: 80px;
+}
+
+.theme-toggle{
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover{
+    background: rgba(255,255,255,0.24);
+    transform: translateY(-1px);
 }
 
 /* ==========================================
@@ -106,7 +194,7 @@ nav ul li a:hover{
 .hero{
     padding-top: 160px;
     padding-bottom: 120px;
-    background: linear-gradient(135deg,#0f172a,#1e3a8a);
+    background: linear-gradient(135deg,#0b1f3a,#1e3a5f);
     color: white;
     text-align: center;
 }
@@ -283,37 +371,6 @@ section{
 .faq-item.active .faq-answer{
     display: block;
 }
-
-/* ==========================================
-   CONTACTO
-========================================== */
-
-.contact-content{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.contact-form{
-    display: flex;
-    flex-direction: column;
-}
-
-.contact-form input,
-.contact-form textarea{
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 16px;
-}
-
-.contact-form textarea{
-    min-height: 150px;
-    resize: vertical;
-}
-
-
 
 /* ==========================================
    TARJETA
@@ -658,9 +715,13 @@ footer{
         top: 80px;
         left: 0;
         width: 100%;
-        background: #111827;
+        background: #6f4e37;
         padding: 20px;
         gap: 15px;
+    }
+
+    body.dark-theme nav ul{
+        background: #000000;
     }
 
     nav ul.open{
@@ -673,10 +734,6 @@ footer{
 
     .hero h1{
         font-size: 38px;
-    }
-
-    .contact-content{
-        grid-template-columns: 1fr;
     }
 
     .section-title{
