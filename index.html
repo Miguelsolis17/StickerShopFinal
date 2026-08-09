@@ -22,7 +22,6 @@
           <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#comprar">Comprar sticker</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
-<li><a href="#contacto">Contacto</a></li>
           <li><a href="login.html">Iniciar sesión</a></li>
           <li><a href="registro.html">Registrarse</a></li>
           <li>
@@ -37,8 +36,8 @@
 <!-- ========== HERO / INICIO ========== -->
   <section class="hero" id="inicio">
     <div class="container">
-      <h1>Diseña y vende tus stickers <br>en minutos</h1>
-      <p>Crea tu propia tienda de stickers personalizados, comparte tu arte y gana dinero. ¡Todo en un solo lugar!</p>
+      <h1>Diseña  tu sticker personal de emergencias <br>en minutos</h1>
+      <p>somos una tienda de sticker de emergencias, totalmente personalizados.</p>
       <a href="#comprar" class="btn">Ver stickers</a>
       <a href="registro.html" class="btn btn-primary" style="margin-left: 10px;">Crear cuenta</a>
     </div>
@@ -88,6 +87,18 @@
             Elige tu Sticker de Emergencia
         </h2>
 
+        <div class="helmet-recommendation">
+            <p class="recommendation-question">¿De qué color es tu casco?</p>
+            <div class="recommendation-options">
+                <button type="button" class="recommendation-option" data-tone="oscuro">Oscuro</button>
+                <button type="button" class="recommendation-option" data-tone="claro">Claro</button>
+                <button type="button" class="recommendation-option" data-tone="multicolor">Multicolor</button>
+            </div>
+            <div id="helmetRecommendation" class="recommendation-result">
+                Elige una opción para ver qué QR te recomendamos.
+            </div>
+        </div>
+
         <p style="text-align:center; margin-bottom:40px; color:#666;">
             Todos nuestros stickers incluyen un código QR que permite acceder
             rápidamente a tu información médica y contactos de emergencia.
@@ -123,7 +134,8 @@
                     class="btn btn-small btn-primary buy-btn"
                     data-name="Sticker Transparente"
                     data-price="3.00"
-                    data-image="img/transparente.jpeg">
+                    data-image="img/transparente.jpeg"
+                    data-qr-style="negro">
 
                     Comprar
 
@@ -152,9 +164,10 @@
 
                 <button
                     class="btn btn-small btn-primary buy-btn"
-                    data-name="Sticker Blanco y Negro"
+                    data-name="Blanco y Negro"
                     data-price="4.50"
-                    data-image="img/blnacoynegro.jpeg">
+                    data-image="img/blnacoynegro.jpeg"
+                    data-qr-style="blanco">
 
                     Comprar
 
@@ -183,9 +196,10 @@
 
                 <button
                     class="btn btn-small btn-primary buy-btn"
-                    data-name="Sticker Holográfico"
+                    data-name="Sticker arcoiris"
                     data-price="8.00"
-                    data-image="img/arcoiris.jpeg">
+                    data-image="img/arcoiris.jpeg"
+                    data-qr-style="arcoiris">
 
                     Comprar
 

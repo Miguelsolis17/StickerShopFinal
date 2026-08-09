@@ -37,11 +37,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         carrito.forEach((producto) => {
             const fila = document.createElement('tr');
+            const nombreNormalizado = String(producto.nombre || '').trim() || 'Sticker';
             const urlImagen = producto.imagen ? producto.imagen : '';
             fila.innerHTML = `
                 <td class="product-cell">
-                    ${urlImagen ? `<img src="${urlImagen}" alt="${producto.nombre}" class="cart-product-image">` : ''}
-                    <div class="cart-product-name">${producto.nombre}</div>
+                    ${urlImagen ? `<img src="${urlImagen}" alt="${nombreNormalizado}" class="cart-product-image">` : ''}
+                    <div class="cart-product-name">${nombreNormalizado}</div>
                 </td>
                 <td class="price-cell">$${Number(producto.precio).toFixed(2)}</td>
             `;

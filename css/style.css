@@ -315,6 +315,80 @@ section{
     background: #eef2f7;
 }
 
+.helmet-recommendation{
+    max-width: 760px;
+    margin: 0 auto 32px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 24px 24px 20px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.recommendation-question{
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.recommendation-options{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.recommendation-option{
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.recommendation-option:hover,
+.recommendation-option.active{
+    background: #6c5ce7;
+    border-color: #6c5ce7;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.25);
+}
+
+.recommendation-result{
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #334155;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+body.dark-theme .helmet-recommendation,
+body.dark-theme .recommendation-result{
+    background: #111827;
+    border-color: #334155;
+}
+
+body.dark-theme .recommendation-question,
+body.dark-theme .recommendation-result{
+    color: #f8fafc;
+}
+
+body.dark-theme .recommendation-option{
+    background: #0f172a;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
 /* ==========================================
    GRID
 ========================================== */

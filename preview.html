@@ -78,6 +78,75 @@
             margin: 20px auto;
             display: flex;
             justify-content: center;
+            align-items: center;
+            min-height: 220px;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .preview-card #qrcode canvas,
+        .preview-card #qrcode img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .preview-card #qrcode.negro {
+            background: #ffffff;
+        }
+
+        .preview-card #qrcode.blanco {
+            background: #121826;
+        }
+
+        .preview-card #qrcode.arcoiris {
+            background: #ffffff;
+        }
+
+        .preview-card #qrcode.arcoiris canvas,
+        .preview-card #qrcode.arcoiris img {
+            filter: none;
+        }
+
+        .qr-style-selector {
+            margin: 20px 0 10px;
+            text-align: center;
+        }
+
+        .qr-style-selector span {
+            display: block;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+
+        .qr-options {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .qr-option {
+            border: 1px solid #d1d5db;
+            background: #fff;
+            color: #374151;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .qr-option.active {
+            background: #6c5ce7;
+            color: #fff;
+            border-color: #6c5ce7;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.25);
         }
 
         .preview-actions {
@@ -153,7 +222,7 @@
 
         </div>
 
-        <div id="qrcode"></div>
+        <div id="qrcode" class="negro"></div>
 
     </div>
 

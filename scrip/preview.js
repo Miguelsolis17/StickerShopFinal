@@ -43,6 +43,78 @@ function obtenerStickerSeleccionado() {
     return null;
 }
 
+function normalizarQrStyle(style) {
+    const valor = String(style || '').trim().toLowerCase();
+    if (valor.includes('blanco') || valor === 'white') return 'blanco';
+    if (valor.includes('arco') || valor.includes('rainbow') || valor.includes('holo') || valor.includes('iris')) return 'arcoiris';
+    return 'negro';
+}
+
+function aplicarEstiloQR(contenedorQR, estilo) {
+    const clase = normalizarQrStyle(estilo);
+    contenedorQR.classList.remove('negro', 'blanco', 'arcoiris');
+    contenedorQR.classList.add(clase);
+    return clase;
+}
+
+function hslToRgb(h, s, l) {
+    const hue = ((h % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs((hue / 60) % 2 - 1));
+    const m = l - c / 2;
+
+    let r = 0, g = 0, b = 0;
+
+    if (hue < 60) {
+        r = c; g = x; b = 0;
+    } else if (hue < 120) {
+        r = x; g = c; b = 0;
+    } else if (hue < 180) {
+        r = 0; g = c; b = x;
+    } else if (hue < 240) {
+        r = 0; g = x; b = c;
+    } else if (hue < 300) {
+        r = x; g = 0; b = c;
+    } else {
+        r = c; g = 0; b = x;
+    }
+
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+
+function recolorearQRArcoiris(contenedorQR) {
+    const canvas = contenedorQR.querySelector('canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const datos = imageData.data;
+
+    for (let i = 0; i < datos.length; i += 4) {
+        const r = datos[i];
+        const g = datos[i + 1];
+        const b = datos[i + 2];
+        const a = datos[i + 3];
+
+        if (a === 0) continue;
+
+        const esPixelNegro = r < 200 || g < 200 || b < 200;
+        if (!esPixelNegro) continue;
+
+        const x = (i / 4) % canvas.width;
+        const y = Math.floor((i / 4) / canvas.width);
+        const hue = (x * 360 / canvas.width + y * 22) % 360;
+        const [nr, ng, nb] = hslToRgb(hue, 0.8, 0.55);
+
+        datos[i] = nr;
+        datos[i + 1] = ng;
+        datos[i + 2] = nb;
+        datos[i + 3] = 255;
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+}
+
 document.addEventListener('DOMContentLoaded', async function () {
 
     // Inicializar Firebase (definida en firebase-config.js)
@@ -121,6 +193,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         `;
 
         const sticker = obtenerStickerSeleccionado();
+        const qrStyleInicial = sticker && sticker.qrStyle ? sticker.qrStyle : 'negro';
         if (contenedorImagen) {
             if (sticker && sticker.imagen) {
                 const urlImagen = obtenerUrlImagen(sticker.imagen);
@@ -128,6 +201,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             } else {
                 contenedorImagen.innerHTML = '';
             }
+        }
+
+        const qrStyleSelector = document.querySelector('.qr-style-selector');
+        if (qrStyleSelector) {
+            qrStyleSelector.style.display = 'none';
         }
 
         // ====== GENERAR QR ======
@@ -155,18 +233,27 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
-        // Limpiar el contenedor antes de generar un nuevo QR
-        contenedorQR.innerHTML = '';
+        function generarQR(texto, estilo = qrStyleInicial) {
+            const estiloNormalizado = aplicarEstiloQR(contenedorQR, estilo);
+            contenedorQR.innerHTML = '';
 
-        // Generar el QR con nivel de corrección H (máxima resistencia)
-        new QRCode(contenedorQR, {
-            text: textoQR,
-            width: 200,
-            height: 200,
-            correctLevel: QRCode.CorrectLevel.H
-        });
+            new QRCode(contenedorQR, {
+                text: texto,
+                width: 200,
+                height: 200,
+                colorDark: estiloNormalizado === 'blanco' ? '#ffffff' : '#000000',
+                colorLight: estiloNormalizado === 'blanco' ? '#121826' : '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
 
-        console.log('✅ QR generado correctamente con la URL:', textoQR);
+            if (estiloNormalizado === 'arcoiris') {
+                recolorearQRArcoiris(contenedorQR);
+            }
+
+            console.log('✅ QR generado correctamente con la URL:', texto, 'Estilo:', estiloNormalizado);
+        }
+
+        generarQR(textoQR, qrStyleInicial);
 
     } catch (error) {
         console.error('❌ Error al cargar la ficha:', error);

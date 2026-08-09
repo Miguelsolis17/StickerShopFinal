@@ -119,6 +119,28 @@ document.addEventListener('DOMContentLoaded', function() {
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
   }
+
+  const recommendationResult = document.getElementById('helmetRecommendation');
+  const recommendationButtons = document.querySelectorAll('.recommendation-option');
+
+  if (recommendationResult && recommendationButtons.length > 0) {
+    const recommendations = {
+      oscuro: 'Para cascos oscuros, te recomendamos QR blanco o arcoíris para que destaque mejor.',
+      claro: 'Para cascos claros, te recomendamos QR negro para lograr mejor contraste.',
+      multicolor: 'Para cascos con colores fuertes, te recomendamos QR blanco o arcoíris para que resalte con claridad.'
+    };
+
+    recommendationButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const tone = button.dataset.tone;
+        recommendationResult.textContent = recommendations[tone] || 'Elige una opción para ver qué QR te recomendamos.';
+
+        recommendationButtons.forEach((item) => {
+          item.classList.toggle('active', item === button);
+        });
+      });
+    });
+  }
 });
 
 /* ======= REGISTRATION FORM (FIREBASE) ======= */

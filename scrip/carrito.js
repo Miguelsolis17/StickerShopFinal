@@ -2,16 +2,42 @@
    SISTEMA DE CARRITO
 ====================================== */
 
+function normalizarNombreSticker(nombre) {
+    const valor = String(nombre || '').trim();
+
+    const equivalencias = {
+        'sticker transparente': 'Sticker Transparente',
+        'transparente': 'Sticker Transparente',
+        'blanco y negro': 'Blanco y Negro',
+        'sticker blanco y negro': 'Blanco y Negro',
+        'sticker arcoiris': 'Sticker arcoiris',
+        'arcoiris': 'Sticker arcoiris',
+        'sticker holográfico': 'Sticker arcoiris',
+        'holográfico': 'Sticker arcoiris'
+    };
+
+    const clave = valor.toLowerCase();
+    return equivalencias[clave] || valor;
+}
+
 function obtenerCarrito() {
     try {
-        return JSON.parse(localStorage.getItem('carrito')) || [];
+        const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        return carrito.map((producto) => ({
+            ...producto,
+            nombre: normalizarNombreSticker(producto.nombre)
+        }));
     } catch (e) {
         return [];
     }
 }
 
 function guardarCarrito(carrito) {
-    localStorage.setItem('carrito', JSON.stringify(carrito));
+    const carritoNormalizado = (carrito || []).map((producto) => ({
+        ...producto,
+        nombre: normalizarNombreSticker(producto.nombre)
+    }));
+    localStorage.setItem('carrito', JSON.stringify(carritoNormalizado));
 }
 
 // Actualizar contador del carrito en el navbar
@@ -118,9 +144,10 @@ document.querySelectorAll('.buy-btn').forEach(boton => {
             }
 
             const producto = {
-                nombre: this.dataset.name,
+                nombre: normalizarNombreSticker(this.dataset.name || 'Sticker'),
                 precio: Number(this.dataset.price),
-                imagen: this.dataset.image || ''
+                imagen: this.dataset.image || '',
+                qrStyle: this.dataset.qrStyle || 'negro'
             };
 
             if (!producto.nombre || isNaN(producto.precio)) {
