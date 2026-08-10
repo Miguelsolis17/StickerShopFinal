@@ -442,7 +442,25 @@ body.dark-theme .recommendation-option{
     object-fit: cover;
     border-radius: 12px;
     margin-bottom: 15px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    cursor: zoom-in;
+    display: block;
 }
+
+.sticker-card:hover .sticker-img {
+    transform: scale(1.06);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.18);
+}
+
+.sticker-card .sticker-img:active,
+.sticker-card .sticker-img:focus {
+    transform: scale(1.12);
+}
+
+.sticker-card {
+    overflow: hidden;
+}
+
 /* ==========================================
    PREGUNTAS FRECUENTES (FAQ)
 ========================================== */
