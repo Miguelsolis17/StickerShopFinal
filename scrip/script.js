@@ -122,18 +122,88 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const recommendationResult = document.getElementById('helmetRecommendation');
   const recommendationButtons = document.querySelectorAll('.recommendation-option');
+  const recommendationToggle = document.querySelector('.recommendation-toggle');
+  const recommendationPalette = document.getElementById('helmetColorPalette');
+
+  if (recommendationToggle && recommendationPalette) {
+    recommendationToggle.addEventListener('click', () => {
+      const isHidden = recommendationPalette.hasAttribute('hidden');
+      recommendationPalette.toggleAttribute('hidden');
+      recommendationToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+  }
 
   if (recommendationResult && recommendationButtons.length > 0) {
     const recommendations = {
-      oscuro: 'Para cascos oscuros, te recomendamos QR blanco o arcoíris para que destaque mejor.',
-      claro: 'Para cascos claros, te recomendamos QR negro para lograr mejor contraste.',
-      multicolor: 'Para cascos con colores fuertes, te recomendamos QR blanco o arcoíris para que resalte con claridad.'
+      negro: {
+        name: 'Negro',
+        sticker: 'blanco',
+        text: 'Tu casco es negro. Te recomendamos un sticker blanco para mayor contraste.'
+      },
+      blanco: {
+        name: 'Blanco',
+        sticker: 'negro',
+        text: 'Tu casco es blanco. Te recomendamos un sticker negro para mayor contraste.'
+      },
+      azul: {
+        name: 'Azul',
+        sticker: 'blanco',
+        text: 'Tu casco es azul. Te recomendamos un sticker blanco para que resalte mejor.'
+      },
+      rojo: {
+        name: 'Rojo',
+        sticker: 'blanco',
+        text: 'Tu casco es rojo. Te recomendamos un sticker blanco para lograr mejor visibilidad.'
+      },
+      verde: {
+        name: 'Verde',
+        sticker: 'blanco',
+        text: 'Tu casco es verde. Te recomendamos un sticker blanco para mayor contraste.'
+      },
+      amarillo: {
+        name: 'Amarillo',
+        sticker: 'negro',
+        text: 'Tu casco es amarillo. Te recomendamos un sticker negro para asegurar mejor legibilidad.'
+      },
+      naranja: {
+        name: 'Naranja',
+        sticker: 'negro',
+        text: 'Tu casco es naranja. Te recomendamos un sticker negro para un mejor contraste.'
+      },
+      rosado: {
+        name: 'Rosado',
+        sticker: 'negro',
+        text: 'Tu casco es rosado. Te recomendamos un sticker negro para que destaque mejor.'
+      },
+      morado: {
+        name: 'Morado',
+        sticker: 'blanco',
+        text: 'Tu casco es morado. Te recomendamos un sticker blanco para un mejor contraste.'
+      },
+      gris: {
+        name: 'Gris',
+        sticker: 'negro',
+        text: 'Tu casco es gris. Te recomendamos un sticker negro para mayor legibilidad.'
+      },
+      multicolor: {
+        name: 'Multicolor',
+        sticker: 'negro',
+        text: 'Tu casco es multicolor. Te recomendamos un sticker negro para una mejor legibilidad.'
+      }
     };
 
     recommendationButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        const tone = button.dataset.tone;
-        recommendationResult.textContent = recommendations[tone] || 'Elige una opción para ver qué QR te recomendamos.';
+        const color = button.dataset.color;
+        const recommendation = recommendations[color] || {
+          name: 'Este color',
+          sticker: 'blanco',
+          text: 'Te recomendamos un sticker blanco para mayor visibilidad.'
+        };
+
+        recommendationResult.textContent = recommendation.text;
+        recommendationPalette.setAttribute('hidden', 'hidden');
+        recommendationToggle.setAttribute('aria-expanded', 'false');
 
         recommendationButtons.forEach((item) => {
           item.classList.toggle('active', item === button);

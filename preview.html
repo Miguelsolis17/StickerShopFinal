@@ -12,141 +12,271 @@
     <link rel="stylesheet" href="css/perfil.css">
 
     <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+        }
+
         .preview-container {
             max-width: 700px;
-            margin: 40px auto;
+            margin: 40px auto 20px;
             padding: 20px;
             text-align: center;
         }
 
         .preview-card {
-            background: #fff;
-            border: 2px solid #6c5ce7;
-            border-radius: 16px;
-            padding: 30px;
             margin: 20px auto;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 500px;
         }
 
-        .preview-card h2 {
-            color: #6c5ce7;
-            margin-bottom: 5px;
+        .emergency-sticker {
+            width: 650px;
+            max-width: 95%;
+            background: #ffffff;
+            border: 9px solid #222;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            margin: 30px auto;
         }
 
-        .preview-card .sticker-tag {
-            display: inline-block;
-            background: #6c5ce7;
-            color: #fff;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            margin-bottom: 15px;
+        .emergency-sticker.rainbow-theme {
+            border: 5px solid transparent;
+            border-image: linear-gradient(
+                90deg,
+                #ff2d2d,
+                #ff8a00,
+                #ffd000,
+                #3ecf61,
+                #00b7d6,
+                #3366ff,
+                #7a38ff,
+                #ff2d2d
+            ) 1;
+            background: #fff;
         }
 
-        .preview-card .data-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #eee;
-            font-size: 15px;
-            text-align: left;
+        .sticker-warning {
+            background: #ffe000;
+            color: #111;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 900;
+            padding: 12px 10px;
+            letter-spacing: 1px;
         }
 
-        .preview-card .data-row .label {
+        .emergency-sticker.rainbow-theme .sticker-warning {
+            background: white;
+            color: transparent;
+            background-image: linear-gradient(
+                90deg,
+                #ff2d2d,
+                #ff8a00,
+                #ffd000,
+                #3ecf61,
+                #00b7d6,
+                #3366ff,
+                #7a38ff,
+                #ff2d2d
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .sticker-warning span {
+            font-size: 25px;
+            margin: 0 8px;
+        }
+
+        .sticker-title {
+            background: #222;
+            color: white;
+            text-align: center;
+            font-size: 25px;
             font-weight: bold;
-            color: #555;
+            padding: 13px 8px;
+            letter-spacing: 0.5px;
         }
 
-        .preview-card .preview-sticker-image {
+        .emergency-sticker.rainbow-theme .sticker-title {
+            background: white;
+            color: transparent;
+            background-image: linear-gradient(
+                90deg,
+                #ff2d2d,
+                #ff8a00,
+                #ffd000,
+                #3ecf61,
+                #00b7d6,
+                #3366ff,
+                #7a38ff,
+                #ff2d2d
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .sticker-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+        }
+
+        .qr-box {
+            border: 4px solid #222;
+            border-radius: 14px;
+            min-height: 220px;
             display: flex;
+            flex-direction: column;
             justify-content: center;
-            margin: 20px 0;
+            align-items: center;
+            padding: 12px;
+            background: white;
         }
 
-        .preview-card .preview-sticker-image img {
-            max-width: 220px;
-            max-height: 220px;
-            width: 100%;
-            object-fit: contain;
-            border-radius: 12px;
-            border: 1px solid #ddd;
-            background: #fff;
+        .emergency-sticker.rainbow-theme .qr-box,
+        .emergency-sticker.rainbow-theme .brand-box,
+        .emergency-sticker.rainbow-theme .brand-logo {
+            border: 4px solid transparent;
+            background: linear-gradient(white, white) padding-box, linear-gradient(
+                135deg,
+                #ff2d2d,
+                #ff8a00,
+                #ffd000,
+                #3ecf61,
+                #00b7d6,
+                #3366ff,
+                #7a38ff,
+                #ff2d2d
+            ) border-box;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
         }
 
-        .preview-card #qrcode {
-            margin: 20px auto;
+        .qr-container {
+            width: 180px;
+            height: 180px;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 220px;
-            padding: 18px;
-            border-radius: 16px;
-            border: 1px solid #e5e7eb;
-            background: #fff;
-            transition: all 0.2s ease;
+            background: white;
         }
 
-        .preview-card #qrcode canvas,
-        .preview-card #qrcode img {
-            max-width: 220px;
+        .qr-container #qrcode {
+            width: 180px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .qr-container #qrcode canvas,
+        .qr-container #qrcode img {
+            max-width: 100%;
+            max-height: 100%;
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: contain;
             display: block;
         }
 
-        .preview-card #qrcode.negro {
+        .qr-container #qrcode.negro {
             background: #ffffff;
         }
 
-        .preview-card #qrcode.blanco {
+        .qr-container #qrcode.blanco {
             background: #121826;
         }
 
-        .preview-card #qrcode.arcoiris {
+        .qr-container #qrcode.arcoiris {
             background: #ffffff;
         }
 
-        .preview-card #qrcode.arcoiris canvas,
-        .preview-card #qrcode.arcoiris img {
-            filter: none;
-        }
-
-        .qr-style-selector {
-            margin: 20px 0 10px;
+        .sticker-data {
+            margin-top: 8px;
+            font-size: 16px;
+            line-height: 1.4;
+            color: #222;
             text-align: center;
         }
 
-        .qr-style-selector span {
-            display: block;
+        .sticker-data strong {
             font-weight: 700;
-            color: #4b5563;
-            margin-bottom: 10px;
         }
 
-        .qr-options {
+        .brand-box {
+            border: 4px solid #222;
+            border-radius: 14px;
+            min-height: 220px;
             display: flex;
-            gap: 10px;
+            flex-direction: column;
             justify-content: center;
-            flex-wrap: wrap;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+            background: white;
         }
 
-        .qr-option {
-            border: 1px solid #d1d5db;
-            background: #fff;
-            color: #374151;
-            padding: 10px 16px;
-            border-radius: 999px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
+        .brand-logo {
+            width: 115px;
+            height: 115px;
+            border: 3px solid #222;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+            background: white;
         }
 
-        .qr-option.active {
-            background: #6c5ce7;
-            color: #fff;
-            border-color: #6c5ce7;
-            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.25);
+        .emergency-sticker.rainbow-theme .brand-logo span,
+        .emergency-sticker.rainbow-theme .brand-box h3,
+        .emergency-sticker.rainbow-theme .brand-box p {
+            background-image: linear-gradient(
+                90deg,
+                #ff2d2d,
+                #ff8a00,
+                #ffd000,
+                #3ecf61,
+                #00b7d6,
+                #3366ff,
+                #7a38ff,
+                #ff2d2d
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand-logo span {
+            font-size: 42px;
+            font-weight: bold;
+            letter-spacing: -5px;
+            color: #111;
+        }
+
+        .brand-logo img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .brand-box h3 {
+            margin: 3px 0;
+            font-size: 21px;
+            color: #222;
+        }
+
+        .brand-box p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
         }
 
         .preview-actions {
@@ -181,13 +311,41 @@
             color: #333;
         }
 
+        @media (max-width: 650px) {
+            .emergency-sticker {
+                width: 95%;
+            }
+
+            .sticker-warning {
+                font-size: 19px;
+            }
+
+            .sticker-title {
+                font-size: 17px;
+            }
+
+            .sticker-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media print {
+            body {
+                background: #fff;
+            }
+
             .preview-actions, .no-print {
                 display: none !important;
             }
+
             .preview-card {
-                border: 2px solid #000;
+                margin: 0;
+            }
+
+            .emergency-sticker {
                 box-shadow: none;
+                border-width: 7px;
+                margin: 0 auto;
             }
         }
     </style>
@@ -210,19 +368,38 @@
     <!-- Contenido imprimible -->
     <div class="preview-card" id="preview-card">
 
-        <h2>🩺 Ficha de Emergencia</h2>
+        <div class="emergency-sticker" id="emergency-sticker">
 
-        <span class="sticker-tag" id="sticker-tag">Sticker de emergencia</span>
+            <div class="sticker-warning">
+                <span>⚠</span>
+                EN CASO DE EMERGENCIA
+                <span>⚠</span>
+            </div>
 
-        <div id="sticker-image-container" class="preview-sticker-image"></div>
+            <div class="sticker-title">
+                ESCANEA MI INFORMACIÓN MÉDICA.
+            </div>
 
-        <div id="ficha-datos">
+            <div class="sticker-content">
 
-            <!-- Aquí se rellenará con la ficha -->
+                <div class="qr-box">
+                    <div class="qr-container">
+                        <div id="qrcode" class="negro"></div>
+                    </div>
+                </div>
+
+                <div class="brand-box">
+                    <div class="brand-logo">
+                        <span>SI</span>
+                    </div>
+
+                    <h3>EMERGENCIA</h3>
+                    <p>PERFIL MÉDICO</p>
+                </div>
+
+            </div>
 
         </div>
-
-        <div id="qrcode" class="negro"></div>
 
     </div>
 

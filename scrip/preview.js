@@ -54,6 +54,15 @@ function aplicarEstiloQR(contenedorQR, estilo) {
     const clase = normalizarQrStyle(estilo);
     contenedorQR.classList.remove('negro', 'blanco', 'arcoiris');
     contenedorQR.classList.add(clase);
+
+    const sticker = document.getElementById('emergency-sticker');
+    if (sticker) {
+        sticker.classList.remove('rainbow-theme');
+        if (clase === 'arcoiris') {
+            sticker.classList.add('rainbow-theme');
+        }
+    }
+
     return clase;
 }
 
@@ -130,15 +139,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
 
-    const contenedorDatos = document.getElementById('ficha-datos');
     const contenedorQR = document.getElementById('qrcode');
-    const contenedorImagen = document.getElementById('sticker-image-container');
 
-    if (!contenedorDatos || !contenedorQR) return;
+    if (!contenedorQR) return;
 
     // Si no hay id, mostrar error
     if (!id) {
-        contenedorDatos.innerHTML = '<p style="color:#e74c3c;">❌ No se encontró la ficha de emergencia.</p>';
+        contenedorQR.innerHTML = '<p style="color:#e74c3c; font-size: 14px;">❌ No se encontró la ficha.</p>';
         return;
     }
 
@@ -154,54 +161,16 @@ document.addEventListener('DOMContentLoaded', async function () {
         console.log('🔍 Datos del documento:', doc.data());
 
         if (!doc.exists) {
-            contenedorDatos.innerHTML = '<p style="color:#e74c3c;">❌ La ficha de emergencia no existe en Firestore. Verifica que se guardó correctamente.</p>';
+            contenedorId.textContent = 'NO EXISTE';
+            contenedorPin.textContent = '—';
+            contenedorQR.innerHTML = '<p style="color:#e74c3c; font-size: 14px;">❌ La ficha no existe en Firestore.</p>';
             return;
         }
 
         const datos = doc.data();
 
-        // Mostrar los datos de la ficha
-        contenedorDatos.innerHTML = `
-            <div class="data-row">
-                <span class="label">Nombre</span>
-                <span>${datos.nombre || '—'}</span>
-            </div>
-            <div class="data-row">
-                <span class="label">Edad</span>
-                <span>${datos.edad || '—'}</span>
-            </div>
-            <div class="data-row">
-                <span class="label">Tipo de sangre</span>
-                <span>${datos.sangre || '—'}</span>
-            </div>
-            <div class="data-row">
-                <span class="label">Enfermedades</span>
-                <span>${datos.enfermedad || '—'}</span>
-            </div>
-            <div class="data-row">
-                <span class="label">Medicamentos</span>
-                <span>${datos.medicamentos || '—'}</span>
-            </div>
-            <div class="data-row">
-                <span class="label">Contacto</span>
-                <span>${datos.contacto || '—'}</span>
-            </div>
-            <div class="data-row">
-                <span class="label">Teléfono</span>
-                <span>${datos.telefono || '—'}</span>
-            </div>
-        `;
-
         const sticker = obtenerStickerSeleccionado();
         const qrStyleInicial = sticker && sticker.qrStyle ? sticker.qrStyle : 'negro';
-        if (contenedorImagen) {
-            if (sticker && sticker.imagen) {
-                const urlImagen = obtenerUrlImagen(sticker.imagen);
-                contenedorImagen.innerHTML = `<img src="${urlImagen}" alt="${sticker.nombre || 'Sticker'}">`;
-            } else {
-                contenedorImagen.innerHTML = '';
-            }
-        }
 
         const qrStyleSelector = document.querySelector('.qr-style-selector');
         if (qrStyleSelector) {
@@ -257,7 +226,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     } catch (error) {
         console.error('❌ Error al cargar la ficha:', error);
-        contenedorDatos.innerHTML = '<p style="color:#e74c3c;">❌ Error al cargar la ficha. Verifica tu conexión.</p>';
+        contenedorQR.innerHTML = '<p style="color:#e74c3c; font-size: 14px;">❌ Error al cargar la ficha.</p>';
     }
 
     // Botón volver

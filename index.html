@@ -63,11 +63,6 @@
           <h3>3. Realiza tu compra</h3>
           <p>Confirma tu pedido de forma rápida y segura. Nosotros nos encargamos de la producción con materiales de alta calidad.</p>
         </div>
-        <div class="step">
-          <div class="icon">💰</div>
-          <h3>4. Recíbelo en tu casa</h3>
-          <p>Enviamos tu sticker hasta tu domicilio para que puedas colocarlo y comenzar a disfrutarlo cuanto antes.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -88,14 +83,55 @@
         </h2>
 
         <div class="helmet-recommendation">
-            <p class="recommendation-question">¿De qué color es tu casco?</p>
-            <div class="recommendation-options">
-                <button type="button" class="recommendation-option" data-tone="oscuro">Oscuro</button>
-                <button type="button" class="recommendation-option" data-tone="claro">Claro</button>
-                <button type="button" class="recommendation-option" data-tone="multicolor">Multicolor</button>
+            <p class="recommendation-question">Elige el color de tu casco</p>
+            <div class="recommendation-options" aria-label="Selección de color del casco">
+                <button type="button" class="recommendation-option" data-color="negro" data-recommended="blanco" title="Negro">
+                    <span class="swatch color-negro"></span>
+                    <span>Negro</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="blanco" data-recommended="negro" title="Blanco">
+                    <span class="swatch color-blanco"></span>
+                    <span>Blanco</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="azul" data-recommended="blanco" title="Azul">
+                    <span class="swatch color-azul"></span>
+                    <span>Azul</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="rojo" data-recommended="blanco" title="Rojo">
+                    <span class="swatch color-rojo"></span>
+                    <span>Rojo</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="verde" data-recommended="blanco" title="Verde">
+                    <span class="swatch color-verde"></span>
+                    <span>Verde</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="amarillo" data-recommended="negro" title="Amarillo">
+                    <span class="swatch color-amarillo"></span>
+                    <span>Amarillo</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="naranja" data-recommended="negro" title="Naranja">
+                    <span class="swatch color-naranja"></span>
+                    <span>Naranja</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="rosado" data-recommended="negro" title="Rosado">
+                    <span class="swatch color-rosado"></span>
+                    <span>Rosado</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="morado" data-recommended="blanco" title="Morado">
+                    <span class="swatch color-morado"></span>
+                    <span>Morado</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="gris" data-recommended="negro" title="Gris">
+                    <span class="swatch color-gris"></span>
+                    <span>Gris</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="multicolor" data-recommended="multicolor" title="Multicolor">
+                    <span class="swatch color-multicolor"></span>
+                    <span>Multicolor</span>
+                </button>
             </div>
             <div id="helmetRecommendation" class="recommendation-result">
-                Elige una opción para ver qué QR te recomendamos.
+                Elige un color para ver la recomendación del sticker.
             </div>
         </div>
 
