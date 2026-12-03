@@ -27,6 +27,7 @@
 
         .preview-card {
             margin: 20px auto;
+            max-width: 700px;
         }
 
         .emergency-sticker {
@@ -279,6 +280,82 @@
             color: #333;
         }
 
+        .profile-sheet {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 24px;
+            border: 1px solid #dfe3eb;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            text-align: left;
+        }
+
+        .profile-sheet h2 {
+            margin: 0 0 18px;
+            color: #222;
+            text-align: center;
+        }
+
+        .profile-sheet-content {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .profile-photo-frame {
+            width: 150px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid #dfe3eb;
+            border-radius: 12px;
+            background: #f4f4f4;
+            color: #666;
+            text-align: center;
+        }
+
+        .profile-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+        }
+
+        .profile-field {
+            min-width: 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e8eaf0;
+        }
+
+        .profile-field--wide {
+            grid-column: 1 / -1;
+        }
+
+        .profile-field dt {
+            margin-bottom: 4px;
+            color: #626978;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .profile-field dd {
+            margin: 0;
+            color: #20232a;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
         .preview-actions {
             display: flex;
             gap: 10px;
@@ -327,25 +404,53 @@
             .sticker-content {
                 grid-template-columns: 1fr;
             }
+
+            .profile-sheet-content {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+
+            .profile-fields {
+                width: 100%;
+            }
         }
 
         @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+
             body {
                 background: #fff;
             }
 
-            .preview-actions, .no-print {
+            .no-print {
                 display: none !important;
             }
 
             .preview-card {
+                width: 100%;
+                max-width: none;
                 margin: 0;
             }
 
             .emergency-sticker {
                 box-shadow: none;
                 border-width: 7px;
-                margin: 0 auto;
+                margin: 0 auto 8mm;
+                max-width: 100%;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .profile-sheet {
+                max-width: none;
+                padding: 8mm;
+                border-color: #bfc5d0;
+                box-shadow: none;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -397,6 +502,22 @@
                     <p>PERFIL MÉDICO</p>
                 </div>
 
+                <section class="profile-sheet" aria-labelledby="profile-sheet-title">
+                    <h2 id="profile-sheet-title">Ficha de emergencia</h2>
+                    <div class="profile-sheet-content">
+                        <div class="profile-photo-frame">
+                            <img id="profile-photo" alt="Fotografía del cliente" hidden>
+                            <span id="profile-photo-placeholder">Foto no disponible</span>
+                        </div>
+                        <dl class="profile-fields" id="profile-fields" aria-live="polite">
+                            <div class="profile-field profile-field--wide">
+                                <dt>Datos</dt>
+                                <dd>Cargando ficha...</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+
             </div>
 
         </div>
@@ -410,17 +531,13 @@
 
         <button class="btn-print" id="imprimir">🖨️ Imprimir</button>
 
-        <button class="btn-download" id="descargar">⬇️ Descargar PDF</button>
+        <button class="btn-download" id="descargar">⬇️ Guardar ficha como PDF</button>
 
     </div>
 
-
-    <!-- Firebase SDK (compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-    <!-- Configuración de Firebase -->
-    <script src="firebase/firebase-config.js"></script>
+    <p class="no-print" style="text-align:center; color:#555;">
+        Al elegir guardar como PDF, selecciona “Guardar como PDF” en el diálogo de impresión.
+    </p>
 
     <!-- Librería QRCode -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

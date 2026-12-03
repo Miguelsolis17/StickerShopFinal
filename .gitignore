@@ -1,0 +1,8 @@
+/node_modules/
+**/node_modules/
+.firebase/
+.env
+.env.*
+!.env.example
+backend/uploads/**
+!backend/uploads/.htaccess

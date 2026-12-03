@@ -2,10 +2,32 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // PERMISOS DE DESARROLLO: permitir lectura/escritura pública
-    // ⚠️ ANTES DE PUBLICAR, restringe estas reglas por seguridad.
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /pedidos/{pedidoId} {
+      allow create: if signedIn()
+        && request.resource.data.usuarioUid == request.auth.uid;
+      allow read: if signedIn()
+        && resource.data.usuarioUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /emergencias/{emergenciaId} {
+      allow create: if signedIn()
+        && request.resource.data.usuarioUid == request.auth.uid;
+      allow read: if signedIn()
+        && resource.data.usuarioUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /perfilesEmergencia/{perfilId} {
+      allow read, write: if false;
+    }
+
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
   }
 }

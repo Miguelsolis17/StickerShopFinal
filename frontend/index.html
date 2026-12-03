@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StickerShop - Tu tienda de stickers</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">
+    <img src="index.png" alt="Logo" class="logo-img">
+    Sticker<span>Shop</span>
+</a> 
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#comprar">Comprar sticker</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="login.html">Iniciar sesión</a></li>
+          <li><a href="registro.html">Registrarse</a></li>
+          <li>
+            <label class="theme-switch">
+    <input type="checkbox" id="themeToggle">
+    <span class="slider"></span>
+</label></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<!-- ========== HERO / INICIO ========== -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <h1>Diseña  tu sticker personal de emergencias <br>en minutos</h1>
+      <p>somos una tienda de sticker de emergencias, totalmente personalizados.</p>
+      <a href="#comprar" class="btn">Ver stickers</a>
+      <a href="registro.html" class="btn btn-primary" style="margin-left: 10px;">Crear cuenta</a>
+    </div>
+  </section>
+
+  <!-- ========== CÓMO FUNCIONA ========== -->
+  <section id="como-funciona">
+    <div class="container">
+      <h2 class="section-title">¿Cómo funciona?</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="icon">🎨</div>
+          <h3>1.Elige tu sticker</h3>
+          <p>Explora nuestra colección de stickers o selecciona el modelo que mejor se adapte a tus necesidades.</p>
+        </div>
+        <div class="step">
+          <div class="icon">📤</div>
+          <h3>2. Personalízalo</h3>
+          <p>Agrega tu nombre, información de contacto, código QR o el diseño que prefieras para hacerlo único.</p>
+        </div>
+        <div class="step">
+          <div class="icon">🛒</div>
+          <h3>3. Realiza tu compra</h3>
+          <p>Confirma tu pedido de forma rápida y segura. Nosotros nos encargamos de la producción con materiales de alta calidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- ==========================================
+     CATÁLOGO DE STICKERS
+     Aquí se muestran los modelos disponibles
+========================================== -->
+
+<section id="comprar" class="bg-gray">
+
+    <div class="container">
+
+        <!-- Título de la sección -->
+
+        <h2 class="section-title">
+            Elige tu Sticker de Emergencia
+        </h2>
+
+        <div class="helmet-recommendation">
+            <p class="recommendation-question">Elige el color de tu casco</p>
+            <div class="recommendation-options" aria-label="Selección de color del casco">
+                <button type="button" class="recommendation-option" data-color="negro" data-recommended="blanco" title="Negro">
+                    <span class="swatch color-negro"></span>
+                    <span>Negro</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="blanco" data-recommended="negro" title="Blanco">
+                    <span class="swatch color-blanco"></span>
+                    <span>Blanco</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="azul" data-recommended="blanco" title="Azul">
+                    <span class="swatch color-azul"></span>
+                    <span>Azul</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="rojo" data-recommended="blanco" title="Rojo">
+                    <span class="swatch color-rojo"></span>
+                    <span>Rojo</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="verde" data-recommended="blanco" title="Verde">
+                    <span class="swatch color-verde"></span>
+                    <span>Verde</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="amarillo" data-recommended="negro" title="Amarillo">
+                    <span class="swatch color-amarillo"></span>
+                    <span>Amarillo</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="naranja" data-recommended="negro" title="Naranja">
+                    <span class="swatch color-naranja"></span>
+                    <span>Naranja</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="rosado" data-recommended="negro" title="Rosado">
+                    <span class="swatch color-rosado"></span>
+                    <span>Rosado</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="morado" data-recommended="blanco" title="Morado">
+                    <span class="swatch color-morado"></span>
+                    <span>Morado</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="gris" data-recommended="negro" title="Gris">
+                    <span class="swatch color-gris"></span>
+                    <span>Gris</span>
+                </button>
+                <button type="button" class="recommendation-option" data-color="multicolor" data-recommended="multicolor" title="Multicolor">
+                    <span class="swatch color-multicolor"></span>
+                    <span>Multicolor</span>
+                </button>
+            </div>
+            <div id="helmetRecommendation" class="recommendation-result">
+                Elige un color para ver la recomendación del sticker.
+            </div>
+        </div>
+
+        <p style="text-align:center; margin-bottom:40px; color:#666;">
+            Todos nuestros stickers incluyen un código QR que permite acceder
+            rápidamente a tu información médica y contactos de emergencia.
+        </p>
+
+        <!-- Grid de productos -->
+
+        <div class="stickers-grid">
+
+            <!-- ================= Sticker 1 ================= -->
+
+            <div class="sticker-card">
+
+                <!-- Imagen del sticker -->
+                <!-- Reemplaza sticker1.png por tu imagen -->
+
+                <img src="img/transparente.jpeg"
+                     alt="Sticker Transparente"
+                     class="sticker-img">
+
+                <h3>Sticker Transparente</h3>
+
+                <p>
+                    Ideal para cascos, motocicletas y superficies de vidrio.
+                    Resistente al agua y al sol.
+                </p>
+
+                <div class="price">$60</div>
+
+                <!-- Botón Comprar -->
+
+                <button
+                    class="btn btn-small btn-primary buy-btn"
+                    data-name="Sticker Transparente"
+                    data-price="60"
+                    data-image="img/transparente.jpeg"
+                    data-qr-style="negro">
+
+                    Comprar
+
+                </button>
+
+            </div>
+
+            <!-- ================= Sticker 2 ================= -->
+
+            <div class="sticker-card">
+
+                <img src="img/blnacoynegro.jpeg"
+                     alt="Sticker Blanco y Negro"
+                     class="sticker-img">
+
+                <h3>Blanco y Negro</h3>
+
+                <p>
+                    Diseño elegante y fácil de leer.
+                    Perfecto para motocicletas y bicicletas.
+                </p>
+
+                <div class="price">$60</div>
+
+              
+
+                <button
+                    class="btn btn-small btn-primary buy-btn"
+                    data-name="Blanco y Negro"
+                    data-price="60"
+                    data-image="img/blnacoynegro.jpeg"
+                    data-qr-style="blanco">
+
+                    Comprar
+
+                </button>
+
+            </div>
+
+            <!-- ================= Sticker 3 ================= -->
+
+            <div class="sticker-card">
+
+                <img src="img/arcoiris.jpeg"
+                     alt="Sticker arcoiris"
+                     class="sticker-img">
+
+                <h3>Sticker arcoiris</h3>
+
+                <p>
+                    Acabado brillante tipo arcoíris.
+                    Alta resistencia para uso en exteriores.
+                </p>
+
+                <div class="price">$80</div>
+
+                
+
+                <button
+                    class="btn btn-small btn-primary buy-btn"
+                    data-name="Sticker arcoiris"
+                    data-price="80"
+                    data-image="img/arcoiris.jpeg"
+                    data-qr-style="arcoiris">
+
+                    Comprar
+
+                </button>
+
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</section>
+
+  <!-- ========== FAQ ========== -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">¿Por qué elegir nuestros stickers?</button>
+          <div class="faq-answer">Nuestros stickers están fabricados con materiales de alta calidad, resistentes al agua, al sol y al desgaste. Son ideales para motocicletas, cascos, vehículos, laptops, termos y cualquier superficie lisa.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Cuánto duran los stickers?</button>
+          <div class="faq-answer">Dependiendo del uso y los cuidados, nuestros stickers pueden durar entre 2 y 5 años en exteriores sin perder su color ni despegarse fácilmente.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Puedo personalizar mi sticker?</button>
+          <div class="faq-answer">Sí. Diseñamos stickers completamente personalizados con tu nombre, logotipo, redes sociales, código QR o cualquier diseño que desees.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Cómo hago mi pedido?</button>
+          <div class="faq-answer">Solo elige el diseño que te guste, realiza tu compra y nos pondremos en contacto contigo para confirmar los detalles y comenzar la producción.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <p> 2026 ickerShop. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+<a href="carrito.html" class="floating-cart" aria-label="Ir al carrito">
+    <span class="floating-cart__icon">🛒</span>
+    <span id="cart-count" class="floating-cart__count">0</span>
+  </a>
+
+  <!-- Notification -->
+  <div id="notification" class="notification"></div>
+
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <!-- Configuración de Firebase -->
+  <script src="firebase/firebase-config.js"></script>
+
+  <!-- Funciones de autenticación Firebase -->
+  <script src="firebase/firebase-auth.js"></script>
+
+  <!-- Scripts principales -->
+  <script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js">
+  </script>
+  <script src="scrip/script.js"></script>
+  <script src="scrip/carrito.js"></script>
+</body>
+</html>
+

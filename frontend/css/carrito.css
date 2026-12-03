@@ -43,6 +43,16 @@ body {
 
 }
 
+.payment-notice {
+    padding: 14px 18px;
+    margin: 0 0 24px;
+    border-radius: 10px;
+    background: #f0edff;
+    color: #40358a;
+    line-height: 1.5;
+    text-align: center;
+}
+
 
 /* Tabla carrito */
 .cart-table {

@@ -93,11 +93,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 const db = firebase.firestore();
                 const total = carrito.reduce((sum, producto) => sum + (Number(producto.precio) || 0), 0);
                 const pedido = {
+                    usuarioUid: user.uid,
                     usuarioEmail: user.email || '',
                     usuarioNombre: user.displayName || 'Usuario',
                     productos: carrito,
                     total: Number(total.toFixed(2)),
                     estado: 'pendiente',
+                    metodoPago: 'efectivo',
+                    estadoPago: 'pendiente',
                     fecha: new Date()
                 };
 
@@ -107,7 +110,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     id: docRef.id,
                     total: pedido.total,
                     productos: carrito,
-                    email: pedido.usuarioEmail
+                    email: pedido.usuarioEmail,
+                    metodoPago: pedido.metodoPago,
+                    estadoPago: pedido.estadoPago
                 }));
 
                 localStorage.setItem('pedidoRecienteId', docRef.id);
@@ -116,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.error('❌ Error al guardar el pedido:', error);
                 alert('❌ No se pudo guardar el pedido. Intenta de nuevo.');
                 botonContinuar.disabled = false;
-                botonContinuar.textContent = 'Continuar a ficha médica';
+                botonContinuar.textContent = 'Confirmar pedido en efectivo';
             }
         });
     }

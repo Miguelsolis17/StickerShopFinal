@@ -1,7 +1,7 @@
 /* ======================================
    VISTA PREVIA (preview.html)
    Carga la ficha de emergencia desde
-   Firestore, muestra el QR y permite
+   MySQL, muestra el QR y permite
    imprimir o descargar el sticker.
 ====================================== */
 
@@ -124,50 +124,82 @@ function recolorearQRArcoiris(contenedorQR) {
     ctx.putImageData(imageData, 0, 0);
 }
 
-document.addEventListener('DOMContentLoaded', async function () {
+function mostrarDatosPerfil(datos) {
+    const campos = document.getElementById('profile-fields');
+    const foto = document.getElementById('profile-photo');
+    const marcadorFoto = document.getElementById('profile-photo-placeholder');
 
-    // Inicializar Firebase (definida en firebase-config.js)
-    if (typeof initializeFirebase === 'function') {
-        initializeFirebase();
+    if (!campos || !foto || !marcadorFoto) return;
+
+    const fotoGuardada = String(datos.foto_rostro || '');
+    if (/^fotos\/[a-f0-9]{32}\.(jpg|png|webp)$/i.test(fotoGuardada)) {
+        const rutaCodificada = fotoGuardada.split('/').map(encodeURIComponent).join('/');
+        foto.src = new URL('../backend/uploads/' + rutaCodificada, window.location.href).href;
+        foto.hidden = false;
+        marcadorFoto.hidden = true;
+        foto.addEventListener('error', () => {
+            foto.hidden = true;
+            marcadorFoto.hidden = false;
+        }, { once: true });
     }
 
-    // ====== DEBUG: Verificar que Firebase se inicializó ======
-    console.log('🔍 Firebase apps activas:', firebase.apps ? firebase.apps.length : 0);
-    // Debe mostrar "1". Si muestra "0", Firebase no se inicializó.
+    const datosFicha = [
+        ['Nombre', datos.nombre],
+        ['Edad', datos.edad],
+        ['Tipo de sangre', datos.sangre],
+        ['Alergias', datos.alergias, true],
+        ['Enfermedades', datos.enfermedad, true],
+        ['Medicamentos', datos.medicamentos, true],
+        ['Contacto de emergencia', datos.contacto, true],
+        ['Teléfono', datos.telefono]
+    ];
 
-    // Obtener el id de la URL
+    campos.replaceChildren();
+
+    datosFicha.forEach(([etiqueta, valor, anchoCompleto]) => {
+        const contenedor = document.createElement('div');
+        contenedor.className = 'profile-field' + (anchoCompleto ? ' profile-field--wide' : '');
+
+        const titulo = document.createElement('dt');
+        titulo.textContent = etiqueta;
+
+        const contenido = document.createElement('dd');
+        contenido.textContent = valor === null || valor === undefined || valor === ''
+            ? '—'
+            : String(valor);
+
+        contenedor.append(titulo, contenido);
+        campos.appendChild(contenedor);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', async function () {
     const urlParams = new URLSearchParams(window.location.search);
-    const id = urlParams.get('id');
+    const token = urlParams.get('token') || urlParams.get('id') || localStorage.getItem('perfilDocId');
 
     const contenedorQR = document.getElementById('qrcode');
 
     if (!contenedorQR) return;
 
     // Si no hay id, mostrar error
-    if (!id) {
+    if (!token) {
         contenedorQR.innerHTML = '<p style="color:#e74c3c; font-size: 14px;">❌ No se encontró la ficha.</p>';
         return;
     }
 
     try {
-        const db = firebase.firestore();
+        const respuesta = await fetch(
+            '../backend/api/consultar-perfil.php?token=' + encodeURIComponent(token),
+            { headers: { 'Accept': 'application/json' } }
+        );
+        const resultado = await respuesta.json();
 
-        // Consultar la ficha por su id
-        const doc = await db.collection('perfilesEmergencia').doc(id).get();
-
-        // ====== DEBUG: Verificar que el documento existe ======
-        console.log('🔍 ID del documento:', doc.id);
-        console.log('🔍 ¿El documento existe?', doc.exists);
-        console.log('🔍 Datos del documento:', doc.data());
-
-        if (!doc.exists) {
-            contenedorId.textContent = 'NO EXISTE';
-            contenedorPin.textContent = '—';
-            contenedorQR.innerHTML = '<p style="color:#e74c3c; font-size: 14px;">❌ La ficha no existe en Firestore.</p>';
-            return;
+        if (!respuesta.ok || !resultado.success) {
+            throw new Error(resultado.message || 'La ficha no existe.');
         }
 
-        const datos = doc.data();
+        const datos = resultado.perfil;
+        mostrarDatosPerfil(datos);
 
         const sticker = obtenerStickerSeleccionado();
         const qrStyleInicial = sticker && sticker.qrStyle ? sticker.qrStyle : 'negro';
@@ -177,16 +209,10 @@ document.addEventListener('DOMContentLoaded', async function () {
             qrStyleSelector.style.display = 'none';
         }
 
-        // ====== GENERAR QR ======
-        // Siempre apunta al dominio de producción para que funcione
-        // desde cualquier dispositivo al escanear el QR.
-        const dominioProduccion = 'https://proyecto-vacac.web.app';
-        const textoQR = dominioProduccion + '/verEmergencia.html?id=' + id;
-
-        // ====== DEBUG: Verificar la URL del QR ======
-        console.log('🔍 URL dentro del QR:', textoQR);
-        console.log('🔍 ID de la ficha:', id);
-        console.log('🔍 Dominio usado:', dominioProduccion);
+        // Apunta a la página pública conservando el mismo dominio y carpeta
+        const urlEmergencia = new URL('verEmergencia.html', window.location.href);
+        urlEmergencia.searchParams.set('token', token);
+        const textoQR = urlEmergencia.href;
 
         // ====== VALIDAR librería QRCode ======
         if (!window.QRCode) {
@@ -242,9 +268,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (botonImprimir) {
         botonImprimir.addEventListener('click', () => {
             window.print();
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 1000);
         });
     }
 
@@ -253,9 +276,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (botonDescargar) {
         botonDescargar.addEventListener('click', () => {
             window.print();
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 1000);
         });
     }
 

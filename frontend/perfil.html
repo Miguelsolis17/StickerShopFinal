@@ -54,6 +54,23 @@ id="edad"
 placeholder="Ej: 25"
 >
 
+<!-- Fotografía del rostro -->
+<label for="foto">Fotografía del rostro</label>
+<input
+    type="file"
+    id="foto"
+    name="foto"
+    accept="image/jpeg,image/png,image/webp"
+    required
+>
+
+<!-- Alergias -->
+<label for="alergias">Alergias</label>
+<textarea
+    id="alergias"
+    name="alergias"
+    placeholder="Ejemplo: alergia a la penicilina..."
+></textarea>
 
 
 <label>
@@ -166,13 +183,6 @@ Guardar información
 
 
 </div>
-
-<!-- Firebase SDK (compat) -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-<!-- Configuración de Firebase -->
-<script src="firebase/firebase-config.js"></script>
 
 <!-- Script del perfil -->
 <script src="scrip/perfil.js"></script>

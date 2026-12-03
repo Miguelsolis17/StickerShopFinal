@@ -52,8 +52,8 @@
 </head>
 <body>
     <div class="confirmation-container">
-        <h1>✅ Pedido confirmado</h1>
-        <p>Tu compra ha sido registrada correctamente. Te enviaremos una confirmación a tu correo.</p>
+        <h1>✅ Pedido registrado</h1>
+        <p>Tu pedido quedó registrado. El pago es en efectivo y sigue pendiente hasta la entrega.</p>
         <div class="confirmation-box" id="confirmacion-detalle">
             Cargando información del pedido...
         </div>
@@ -95,7 +95,9 @@
 
                 contenedor.innerHTML = `
                     <p><strong>ID del pedido:</strong> ${doc.id}</p>
-                    <p><strong>Estado:</strong> ${data.estado || 'pendiente'}</p>
+                    <p><strong>Estado del pedido:</strong> ${data.estado || 'pendiente'}</p>
+                    <p><strong>Forma de pago:</strong> ${data.metodoPago === 'efectivo' ? 'Efectivo' : 'No especificada'}</p>
+                    <p><strong>Estado del pago:</strong> ${data.estadoPago || 'Pendiente'}</p>
                     <p><strong>Total:</strong> $${Number(data.total || 0).toFixed(2)}</p>
                     <p><strong>Productos:</strong><br>${productosTexto}</p>
                 `;

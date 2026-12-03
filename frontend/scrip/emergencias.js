@@ -35,8 +35,18 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
 
             const db = firebase.firestore();
+            const user = firebaseAuth && firebaseAuth.currentUser
+                ? firebaseAuth.currentUser
+                : null;
+
+            if (!user) {
+                alert('Debes iniciar sesion para registrar una emergencia.');
+                window.location.href = 'login.html';
+                return;
+            }
 
             await db.collection('emergencias').add({
+                usuarioUid: user.uid,
                 nombre,
                 telefono,
                 tipoMoto,
